@@ -1,0 +1,639 @@
+/* ── Root ── */
+.root {
+  min-height: 100vh;
+  background: #0a0a0f;
+  color: #e8e4d4;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 28px;
+  border-bottom: 1px solid #1a1a2e;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: #7c6af7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.logoTitle {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.logoAccent {
+  color: #7c6af7;
+}
+
+.logoSub {
+  font-size: 10px;
+  color: #555;
+  letter-spacing: 0.14em;
+}
+
+.badges {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  background: #1a1a2e;
+  border: 1px solid #2a2a50;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: #9a8bff;
+}
+
+/* ── Main ── */
+.main {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+/* ── Upload ── */
+.dropZone {
+  border: 1.5px dashed #3a3a50;
+  border-radius: 8px;
+  padding: 56px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.dropZone:hover,
+.dropZoneActive {
+  border-color: #7c6af7;
+  background: rgba(124, 106, 247, 0.06);
+}
+
+.dropIcon {
+  font-size: 36px;
+  margin-bottom: 14px;
+  opacity: 0.35;
+}
+
+.dropTitle {
+  font-size: 15px;
+  color: #bbb;
+  margin-bottom: 6px;
+}
+
+.dropSub {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 22px;
+}
+
+/* ── Feature cards ── */
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.featureCard {
+  background: #0d0d1a;
+  border: 1px solid #1a1a2e;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.featureIcon {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.featureTitle {
+  font-size: 13px;
+  color: #c9b8ff;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.featureDesc {
+  font-size: 11px;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* ── Editor ── */
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tabBar {
+  display: flex;
+  border-bottom: 1px solid #1a1a2e;
+  margin-bottom: 22px;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  color: #666;
+  transition: color 0.18s, border-color 0.18s;
+}
+
+.tabBtn:hover:not(.tabActive) {
+  color: #aaa;
+}
+
+.tabActive {
+  color: #c9b8ff;
+  border-bottom-color: #7c6af7;
+}
+
+.editorGrid {
+  display: grid;
+  grid-template-columns: 1fr 272px;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .editorGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Mode bar ── */
+.modeBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.modeHint {
+  font-size: 11px;
+  color: #555;
+}
+
+/* ── Video ── */
+.videoWrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  line-height: 0;
+  box-shadow: 0 0 0 1px rgba(124, 106, 247, 0.25), 0 8px 28px rgba(0, 0, 0, 0.5);
+  user-select: none;
+}
+
+.video {
+  width: 100%;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Selection boxes ── */
+.selBox {
+  position: absolute;
+  border: 2px solid #ff4d6d;
+  background: rgba(255, 77, 109, 0.18);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.selLabel {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  background: #ff4d6d;
+  color: #fff;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  pointer-events: all;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.selLabel:hover {
+  background: #ff2255;
+}
+
+/* ── Watermark handle ── */
+.wmHandle {
+  position: absolute;
+  user-select: none;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.55);
+  pointer-events: all;
+  transition: border-color 0.15s;
+  z-index: 10;
+}
+
+.wmHandle:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Chips ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1a1a2e;
+  border: 1px solid #2a2a50;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: #9a8bff;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.chip:hover {
+  background: #2a1a2e;
+}
+
+.chipX {
+  color: #ff4d6d;
+}
+
+.chipHint {
+  font-size: 10px;
+  color: #444;
+}
+
+/* ── Panel ── */
+.panel {
+  background: #0d0d1a;
+  border: 1px solid #1a1a2e;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.panelTitle {
+  font-size: 11px;
+  color: #7c6af7;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 10px;
+  color: #555;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.fieldRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.input,
+.select {
+  background: #12121e;
+  border: 1px solid #2a2a40;
+  border-radius: 5px;
+  color: #e8e4d4;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 7px 10px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.input:focus,
+.select:focus {
+  border-color: #7c6af7;
+}
+
+.range {
+  width: 100%;
+  accent-color: #7c6af7;
+  cursor: pointer;
+}
+
+.colorInput {
+  width: 40px;
+  height: 32px;
+  border: 1px solid #3a3a50;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  padding: 2px;
+  display: block;
+}
+
+.checkLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.checkLabel input {
+  accent-color: #7c6af7;
+}
+
+.posInfo {
+  font-size: 11px;
+  color: #555;
+  background: #0a0a14;
+  border: 1px solid #1a1a30;
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+/* ── How-to ── */
+.howTo {
+  background: #0a0a14;
+  border: 1px solid #1a1a30;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.howToTitle {
+  font-size: 10px;
+  color: #7c6af7;
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+
+.howToStep {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.howToNum {
+  color: #7c6af7;
+  flex-shrink: 0;
+  min-width: 14px;
+}
+
+.warnBox {
+  font-size: 11px;
+  color: #ff6080;
+  background: rgba(255, 77, 109, 0.07);
+  border: 1px solid rgba(255, 77, 109, 0.18);
+  border-radius: 5px;
+  padding: 7px 10px;
+  margin-bottom: 12px;
+}
+
+/* ── Buttons ── */
+.btnPrimary {
+  background: #7c6af7;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 20px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.1s;
+  text-transform: uppercase;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: #9a8bff;
+}
+
+.btnPrimary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btnPrimary:disabled {
+  background: #1e1e2e;
+  color: #444;
+  cursor: not-allowed;
+  border: 1px solid #2a2a40;
+}
+
+.btnGhost {
+  background: none;
+  border: 1px solid #3a3a50;
+  color: #aaa;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  text-transform: uppercase;
+}
+
+.btnGhost:hover {
+  border-color: #7c6af7;
+  color: #c9b8ff;
+}
+
+.btnSelect {
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  border: 1.5px solid;
+}
+
+.btnSelectOff {
+  background: none;
+  border-color: #3a3a50;
+  color: #888;
+}
+
+.btnSelectOff:hover {
+  border-color: #ff4d6d;
+  color: #ff4d6d;
+  background: rgba(255, 77, 109, 0.06);
+}
+
+.btnSelectOn {
+  background: rgba(255, 77, 109, 0.12);
+  border-color: #ff4d6d;
+  color: #ff7090;
+}
+
+/* ── Progress ── */
+.progressWrap {
+  margin-top: 12px;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.progressLabel {
+  font-size: 11px;
+  color: #7c6af7;
+}
+
+.spinner {
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid #2a2a40;
+  border-top-color: #7c6af7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.progressBar {
+  height: 3px;
+  background: #1a1a2e;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #7c6af7;
+  border-radius: 2px;
+  animation: prog 2.8s ease-in-out forwards;
+}
+
+@keyframes prog {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* ── Done ── */
+.doneWrap {
+  text-align: center;
+  padding-top: 14px;
+  border-top: 1px solid #1a1a2e;
+  margin-top: 8px;
+}
+
+.doneCheck {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.doneTitle {
+  font-size: 13px;
+  color: #7ef0b0;
+  margin-bottom: 3px;
+}
+
+.doneSub {
+  font-size: 11px;
+  color: #555;
+  margin-bottom: 14px;
+}
+
+/* ── Info strip ── */
+.infoStrip {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.infoCard {
+  flex: 1 1 160px;
+  background: #0d0d1a;
+  border: 1px solid #1a1a2e;
+  border-radius: 7px;
+  padding: 10px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.infoIcon {
+  font-size: 18px;
+}
+
+.infoTitle {
+  font-size: 11px;
+  color: #bbb;
+  font-weight: 600;
+}
+
+.infoSub {
+  font-size: 10px;
+  color: #555;
+}
